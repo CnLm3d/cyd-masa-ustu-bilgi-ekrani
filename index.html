@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYD Masaüstü Bilgi Ekranı v5.7.0 • Tek Tıkla USB Web Flasher &amp; Wiki</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root{--bg:#090c12;--side:#0f141e;--card:#141a26;--in:#0c1018;--bd:#263044;--acc:#3893ff;--amb:#ffa400;--ok:#2dd264;--err:#fa3e3e;--gold:#f2c448;--cyan:#24e6ff;--pur:#a870ff;--tx:#f5f7fa;--mu:#8e99ad;}
+  :root[data-theme="light"]{--bg:#eef3f8;--side:#ffffff;--card:#ffffff;--in:#e7edf5;--bd:#bcc7d6;--acc:#0b5ed7;--amb:#b86000;--ok:#128c3e;--err:#c91c1c;--gold:#8a5d00;--cyan:#007399;--pur:#6833c7;--tx:#0c1622;--mu:#4b5a6e;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;transition:background .2s,color .2s;}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  .layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh;}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--bd);padding:20px 16px;display:flex;flex-direction:column;gap:14px;}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--bd);}
+  .brand h1{margin:0;font-size:16.5px;color:var(--acc);}
+  .ver{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(45,210,100,.14);color:var(--ok);border:1px solid var(--ok);}
+  nav{display:flex;flex-direction:column;gap:4px;}
+  nav a{padding:9px 12px;border-radius:9px;color:var(--tx);font-size:13.5px;font-weight:600;border:1px solid transparent;}
+  nav a:hover{background:var(--in);border-color:var(--bd);text-decoration:none}
+  .side-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--bd);}
+  main{padding:26px 34px 64px;max-width:1160px;width:100%;margin:0 auto;}
+  section{margin-bottom:32px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;}
+  h2{margin:0 0 12px;font-size:21px;display:flex;align-items:center;gap:10px;}
+  h3{margin:18px 0 8px;font-size:16px;color:var(--cyan);}
+  p.lead{margin:0 0 16px;color:var(--mu);font-size:14.5px;}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+  .box{background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:15px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;}
+  .btn.amb{border-color:var(--amb);color:var(--amb);}
+  img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--bd);display:block;}
+  .hero-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(56,147,255,.15);color:var(--acc);margin-bottom:8px;}
+  .flash-panel{margin-top:14px;background:var(--in);border:2px solid var(--ok);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+  esp-web-install-button{--esp-tools-button-color:#2dd264;--esp-tools-button-text-color:#06170b;--esp-tools-button-border-radius:10px;}
+  .warn-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(255,164,0,.1);border:1px solid var(--amb);font-size:13px;}
+  .ok-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(45,210,100,.1);border:1px solid var(--ok);font-size:13px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--bd);text-align:left;}
+  th{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+  code{background:var(--in);padding:2px 6px;border-radius:5px;border:1px solid var(--bd);font-family:Consolas,monospace;font-size:12.5px;}
+  ul{margin:6px 0 0 18px;padding:0;font-size:14px;}
+  li{margin-bottom:6px;}
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--bd);}
+    main{padding:16px 14px 48px;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <h1>CYD Bilgi Ekranı</h1>
+      <span class="ver">v5.7.0</span>
+    </div>
+    <nav>
+      <a href="#genel">🏠 Genel Bakış</a>
+      <a href="#flasher">🚀 USB Web Flasher</a>
+      <a href="#donanim">🔌 CYD Pin Haritası</a>
+      <a href="#ozellikler">✨ Özellikler &amp; Ekranlar</a>
+      <a href="#surumler">🏷️ Sürüm Notları</a>
+    </nav>
+    <div class="side-actions">
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ Aydınlık / Karanlık</button>
+      <a class="btn pri" href="https://github.com/CnLm3d/cyd-masa-ustu-bilgi-ekrani" target="_blank">GitHub Deposu</a>
+      <a class="btn amb" href="https://github.com/CnLm3d/cyd-masa-ustu-bilgi-ekrani/releases/tag/v5.7.0" target="_blank">v5.7.0 Releases (.bin)</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="genel">
+      <span class="hero-badge">ESP32-2432S028R · 2.8" Tek Micro-USB · Cheap Yellow Display</span>
+      <h2>🏠 CYD Masaüstü Bilgi Ekranı v5.7.0</h2>
+      <p class="lead"><strong>ESP32-2432S028R (2.8" CYD)</strong> için özel hazırlanmış; 3B uzayda birleşen <strong>CnLm3D açılış animasyonu</strong>, 7 saat teması, <strong>dahili LDR (GPIO 34) otomatik parlaklık</strong> &amp; karanlıkta gece modu, <strong>dahili DAC MP3 internet radyosu</strong>, 16 WLED efekti, 81 il hava durumu, TCMB/Altın ve <strong>cihaz içi doğrudan GitHub HTTPS OTA</strong> istasyonu.</p>
+      <div class="grid2" style="margin-top:12px;">
+        <div class="box"><img src="media/anim_cnlm3d_splash.gif" alt="CnLm3D 3B Açılış"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">3B Uzayda Birleşen CnLm3D Açılış</div></div>
+        <div class="box"><img src="media/anim_flip_clock.gif" alt="Yaprak Saat"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">Yaprak Saat (3D Animasyon)</div></div>
+        <div class="box"><img src="media/anim_mario_clock.gif" alt="Mario Saat"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">Mario Saat (Dakika Vuruşu)</div></div>
+        <div class="box"><img src="media/anim_tetris_clock.gif" alt="Tetris Saat"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">Tetris Saat (Düşen Bloklar)</div></div>
+      </div>
+    </section>
+
+    <section id="flasher">
+      <h2>🚀 Tek Tıkla CYD USB Web Flasher (`v5.7.0`)</h2>
+      <p class="lead">PlatformIO veya Arduino IDE kurmadan, <strong>Google Chrome</strong> veya <strong>Microsoft Edge</strong> tarayıcısından CYD kartınızı tek Micro-USB kablosuyla bağlayıp doğrudan yükleyin.</p>
+      <div class="flash-panel">
+        <div>
+          <div style="font-weight:800;font-size:16px;">CYD 2.8" · ESP32-2432S028R (4MB Dual-OTA)</div>
+          <div style="font-size:13px;color:var(--mu);margin-top:4px;">İmaj: <code>esp32_deskhub_v5.7.0_cyd_2432s028r_2.8inch_FULL_USB_0x0.bin</code> (Offset <code>0x0</code>)</div>
+        </div>
+        <esp-web-install-button manifest="manifest_cyd_2432s028r.json">
+          <button slot="activate" class="btn pri" style="background:var(--ok);border-color:var(--ok);color:#06170b;font-size:15px;padding:12px 22px;">⚡ CYD'ye Şimdi Yükle</button>
+        </esp-web-install-button>
+      </div>
+      <div class="ok-box">
+        <strong>Yeni Depo OTA Bilgisi:</strong> <code>v5.7.0</code> sürümü doğrudan <code>CnLm3d/cyd-masa-ustu-bilgi-ekrani</code> deposundan otomatik GitHub HTTPS OTA kontrolü yapar. İlk kurulumdan sonra bilgisayar bağlamanız gerekmez.
+      </div>
+      <div class="warn-box">
+        <strong>İlk Bağlantı İpucu:</strong> Flash sırasında <em>"Connecting..."</em> adımında takılırsa CYD üzerindeki <code>BOOT</code> tuşuna basılı tutup kısa süre <code>RESET (EN)</code> tuşuna basın. İlk açılışta cihaz <code>ESP32-DeskHub-Kurulum</code> Wi-Fi ağı açar (`192.168.4.1`).
+      </div>
+    </section>
+
+    <section id="donanim">
+      <h2>🔌 CYD (`ESP32-2432S028R`) Donanım Pin Haritası</h2>
+      <p class="lead">Bu yazılım yalnızca CYD kartının yerleşik pin haritasına göre yapılandırılmıştır; ek lehim gerektirmez.</p>
+      <table>
+        <thead>
+          <tr><th>Birim</th><th>ESP32 GPIO Pinleri</th><th>Açıklama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ILI9341 2.8" TFT (HSPI)</strong></td><td><code>MOSI=13, MISO=12, SCK=14, CS=15, DC=2, RST=-1</code></td><td>Dahili 320×240 ekran (<code>ILI9341_2_DRIVER</code>)</td></tr>
+          <tr><td><strong>Arka Işık (PWM)</strong></td><td><code>GPIO 21</code> (HIGH aktif)</td><td>LDR otomatik parlaklık ve Ayarlar parlaklık kontrolü</td></tr>
+          <tr><td><strong>XPT2046 Dokunmatik (VSPI)</strong></td><td><code>CLK=25, MISO=39, MOSI=32, CS=33, IRQ=36</code></td><td>Ayrı SPI hattı + 4 köşe kalibrasyon desteği</td></tr>
+          <tr><td><strong>Dahili LDR Işık Sensörü</strong></td><td><code>GPIO 34</code> (ADC)</td><td>Otomatik parlaklık rampası ve karanlıkta gece modu</td></tr>
+          <tr><td><strong>Dahili RGB LED</strong></td><td><code>R=4, G=16, B=17</code> (Active-LOW)</td><td>Varsayılan dahili çıkış (<code>pin=0</code>)</td></tr>
+          <tr><td><strong>Harici WS2812B LED</strong></td><td><code>GPIO 27</code> (<code>CN1</code>) / <code>GPIO 22</code> (<code>P3</code>) / <code>GPIO 4</code></td><td>Web UI'dan seçilebilir, 1–60 LED, 16 WLED efekti</td></tr>
+          <tr><td><strong>Dahili Hoparlör (DAC)</strong></td><td><code>GPIO 26</code> (<code>dac_continuous</code>)</td><td>Dahili 8-bit MP3 radyo ve alarm melodisi çıkışı</td></tr>
+          <tr><td><strong>Opsiyonel Batarya ADC</strong></td><td><code>GPIO 35</code> (<code>P3</code>, <code>100kΩ+100kΩ</code> bölücü)</td><td>Pil bağlı değilse üst barda <code>USB</code> gösterir</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ozellikler">
+      <h2>✨ Öne Çıkan Özellikler &amp; Ekran Görüntüleri</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3 style="margin-top:0;">7 Saat Teması &amp; Akıllı Döngü</h3>
+          <ul>
+            <li>Yaprak Saat, Nixie IN-18, 7-Segment, Analog Rolex, Analog Patek, Mario ve Tetris saatleri.</li>
+            <li><code>15 dk Saat + 45 sn Hava + 45 sn Piyasalar</code> akıllı otomatik döngü + üst bar canlı saat rozeti.</li>
+            <li>Aydınlık &amp; Karanlık tema + LDR karanlıkta otomatik Gece Modu.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;">Hava, Piyasa, Radyo, Haber &amp; Web UI</h3>
+          <ul>
+            <li>3 canlı animasyonlu hava durumu teması + 24 saatlik tahmin alt sayfası + Türkiye 81 il.</li>
+            <li>TCMB döviz &amp; altın kurları, 4 dünya şehri, Google Haberler TR RSS, 3 alarm &amp; Pomodoro.</li>
+            <li><code>GPIO 26</code> DAC MP3 internet radyosu (16 özel kanal) + <code>http://deskhub.local</code> Web UI.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px;">
+        <div class="box"><img src="media/clock_themes_all.png" alt="7 Saat Teması"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">7 Saat Teması</div></div>
+        <div class="box"><img src="media/menus_all.png" alt="Tüm Menüler"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">Bilgi Ekranları &amp; Menüler</div></div>
+        <div class="box"><img src="media/v5_tft_radio_screens.png" alt="Radyo Ekranı"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">İnternet Radyosu &amp; VU Metre</div></div>
+        <div class="box"><img src="media/v5_webui_radio_led.png" alt="Web UI"><div style="text-align:center;font-size:12px;margin-top:6px;font-weight:700;">Web UI Radyo &amp; LED Paneli</div></div>
+      </div>
+    </section>
+
+    <section id="surumler">
+      <h2>🏷️ CYD Sürüm Geçmişi (`v5.1.0` → `v5.7.0`)</h2>
+      <ul>
+        <li><strong>v5.7.0:</strong> <code>15 dk Saat + 45 sn Hava + 45 sn Piyasa</code> akıllı döngü zamanlaması; bağımsız <code>CnLm3d/cyd-masa-ustu-bilgi-ekrani</code> GitHub OTA hedefi.</li>
+        <li><strong>v5.6.0:</strong> CYD dahili LDR (<code>GPIO 34</code> → <code>GPIO 21</code> PWM) otomatik parlaklık, karanlıkta otomatik Gece Modu, Ayarlar ve Web UI kontrolleri.</li>
+        <li><strong>v5.5.0:</strong> Dünya Saatleri kartlarında şehir adı ve <code>UTC+...</code> taşma düzeltmesi.</li>
+        <li><strong>v5.4.0:</strong> Cihaz içi GitHub sürüm kontrolü, <code>[Güncelle]/[Atla]</code> penceresi, doğrudan HTTPS OTA ve titreşimsiz kısmi OTA ekranı.</li>
+        <li><strong>v5.3.0:</strong> Gerçek zamanlı 3B uzayda birleşen <code>CnLm3D</code> açılış animasyonu ve sürüm ekranı.</li>
+        <li><strong>v5.2.0:</strong> 3 animasyonlu hava durumu stili, 24 saatlik tahmin alt sayfası, döngüde üst bar saat rozeti ve Piyasa satır düzeltmesi.</li>
+        <li><strong>v5.1.0:</strong> İlk CYD 2.8" desteği, Wi-Fi tarama portalı, 81 il, Ayarlar IP kartı, batarya takibi (<code>GPIO 35</code>) ve 16 WLED efekti.</li>
+      </ul>
+      <p style="margin-top:12px;"><a class="btn amb" href="https://github.com/CnLm3d/cyd-masa-ustu-bilgi-ekrani/releases" target="_blank">Tüm Sürümleri ve `.bin` Dosyalarını Gör →</a></p>
+    </section>
+  </main>
+</div>
+
+<script>
+function toggleTheme(){
+  const r=document.documentElement;
+  const nxt=(r.getAttribute('data-theme')==='light')?'dark':'light';
+  r.setAttribute('data-theme',nxt);
+  try{localStorage.setItem('cyd_wiki_theme',nxt);}catch(e){}
+}
+try{
+  const saved=localStorage.getItem('cyd_wiki_theme');
+  if(saved==='light')document.documentElement.setAttribute('data-theme','light');
+}catch(e){}
+</script>
+</body>
+</html>
