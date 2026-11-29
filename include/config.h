@@ -1,0 +1,121 @@
+#pragma once
+#include "ui_theme.h"
+#include <stdint.h>
+
+// Responsive scaling macros: 320x240 (ILI9341 2.4") vs 480x320 (Waveshare 4" ILI9486)
+#ifdef SCREEN_480X320
+constexpr int16_t SCREEN_W = 480;
+constexpr int16_t SCREEN_H = 320;
+#define SX(x) (static_cast<int16_t>(((x) * 3) / 2))
+#define SY(y) (static_cast<int16_t>(((y) * 4) / 3))
+#define SR(r) (static_cast<int16_t>(((r) * 4) / 3))
+#else
+constexpr int16_t SCREEN_W = 320;
+constexpr int16_t SCREEN_H = 240;
+#define SX(x) (static_cast<int16_t>(x))
+#define SY(y) (static_cast<int16_t>(y))
+#define SR(r) (static_cast<int16_t>(r))
+#endif
+
+// Resistive Touch (XPT2046 on shared SPI)
+constexpr uint16_t TOUCH_THRESHOLD   = 350;
+constexpr uint32_t TOUCH_COOLDOWN_MS = 180;
+constexpr int16_t  SWIPE_MIN_PX      = SX(48);
+
+#ifdef CYD_2432S028R
+// Cheap Yellow Display (ESP32-2432S028R) hardware pins
+constexpr int8_t CYD_TOUCH_CLK  = 25;
+constexpr int8_t CYD_TOUCH_MISO = 39;
+constexpr int8_t CYD_TOUCH_MOSI = 32;
+constexpr int8_t CYD_TOUCH_CS   = 33;
+constexpr int8_t CYD_TOUCH_IRQ  = 36;
+constexpr int8_t CYD_BL_PIN     = 21;
+constexpr int8_t CYD_LED_R      = 4;   // Active LOW
+constexpr int8_t CYD_LED_G      = 16;  // Active LOW
+constexpr int8_t CYD_LED_B      = 17;  // Active LOW
+constexpr int8_t CYD_LDR_PIN    = 34;
+constexpr int8_t CYD_BAT_ADC_PIN = 35; // Optional external 100k/100k LiPo divider on P3
+constexpr uint8_t DEFAULT_CYD_LED_PIN = 0; // 0 = CYD onboard RGB LED
+#endif
+
+// Layout bars
+constexpr int16_t TOP_BAR_H = SY(24);
+constexpr int16_t NAV_BAR_Y = SY(210);
+constexpr int16_t NAV_BAR_H = SY(26);
+
+// PCM5102A I2S DAC pins
+#ifdef CONFIG_IDF_TARGET_ESP32C3
+constexpr int8_t PIN_I2S_BCK  = 8;
+constexpr int8_t PIN_I2S_WS   = 9;
+constexpr int8_t PIN_I2S_DOUT = 20;
+#else
+constexpr int8_t PIN_I2S_BCK  = 26;
+constexpr int8_t PIN_I2S_WS   = 25;
+constexpr int8_t PIN_I2S_DOUT = 22;
+#endif
+
+// 5x WS2812B Addressable LED Strip (RMT)
+#ifndef LED_STRIP_PIN
+#define LED_STRIP_PIN 4
+#endif
+constexpr uint8_t DEFAULT_LED_PIN        = LED_STRIP_PIN;
+constexpr uint8_t DEFAULT_LED_COUNT      = 5;
+constexpr uint8_t MAX_LED_COUNT          = 60;
+constexpr uint8_t DEFAULT_LED_BRIGHTNESS = 40;
+constexpr uint8_t DEFAULT_LED_SPEED      = 60;
+
+// Optional passive buzzer GPIO (0 = disabled, I2S chime used on PCM5102A by default)
+constexpr uint8_t DEFAULT_BUZZER_PIN = 0;
+
+// Default Wi-Fi & Location
+constexpr char DEFAULT_WIFI_SSID[] = "WIFI_ADINIZ";
+constexpr char DEFAULT_WIFI_PASS[] = "WIFI_SIFRENIZ";
+constexpr char DEFAULT_CITY_NAME[] = "İstanbul";
+constexpr float DEFAULT_CITY_LAT   = 41.0082f;
+constexpr float DEFAULT_CITY_LON   = 28.9784f;
+constexpr char DEFAULT_TZ[]        = "TRT-3";
+constexpr char NTP_SERVER_1[]      = "pool.ntp.org";
+constexpr char NTP_SERVER_2[]      = "tr.pool.ntp.org";
+constexpr char MDNS_HOSTNAME[]     = "deskhub";
+constexpr char DESKHUB_VERSION[]   = "v5.7.0";
+constexpr char GITHUB_REPO[]       = "CnLm3d/cyd-masa-ustu-bilgi-ekrani";
+constexpr uint32_t UPDATE_CHECK_INTERVAL_MS = 6UL * 60UL * 60UL * 1000UL;
+#if defined(CYD_2432S028R)
+constexpr char DESKHUB_TARGET_SLUG[] = "cyd_2432s028r_2.8inch";
+#elif defined(SCREEN_480X320)
+constexpr char DESKHUB_TARGET_SLUG[] = "esp32dev_4inch";
+#elif defined(CONFIG_IDF_TARGET_ESP32C3)
+constexpr char DESKHUB_TARGET_SLUG[] = "esp32c3_2.4inch";
+#else
+constexpr char DESKHUB_TARGET_SLUG[] = "esp32dev_2.4inch";
+#endif
+
+// Refresh & UI timings
+constexpr uint32_t WEATHER_REFRESH_MS      = 15UL * 60UL * 1000UL;
+constexpr uint32_t NEWS_REFRESH_MS         = 10UL * 60UL * 1000UL;
+constexpr uint32_t MARKET_REFRESH_MS       = 10UL * 60UL * 1000UL;
+constexpr uint32_t AUTO_CYCLE_MS           = 45000UL;
+constexpr uint32_t AUTO_CYCLE_CLOCK_HOLD_MS = 15UL * 60UL * 1000UL;
+constexpr uint32_t NEWS_AUTO_CYCLE_MS      = 12000UL;
+constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 12000UL;
+
+// Dynamic Dark / Light RGB565 theme palette macros
+#define COL_BG        (uiPalette().bg)
+#define COL_SURFACE   (uiPalette().surface)
+#define COL_CARD_TOP  (uiPalette().cardTop)
+#define COL_CARD_BOT  (uiPalette().cardBot)
+#define COL_BORDER    (uiPalette().border)
+#define COL_HINGE     (uiPalette().hinge)
+#define COL_ACCENT    (uiPalette().accent)
+#define COL_ACCENT_2  (uiPalette().accent2)
+#define COL_TEXT      (uiPalette().text)
+#define COL_MUTED     (uiPalette().muted)
+#define COL_ON_ACCENT (uiPalette().onAccent)
+#define COL_OK        (uiPalette().ok)
+#define COL_WARN      (uiPalette().warn)
+#define COL_ERR       (uiPalette().err)
+#define COL_GOLD      (uiPalette().gold)
+#define COL_CYAN      (uiPalette().cyan)
+#define COL_PURPLE    (uiPalette().purple)
+#define COL_NIGHT_RED (uiPalette().nightRed)
+#define COL_RADIO     (uiPalette().radio)
